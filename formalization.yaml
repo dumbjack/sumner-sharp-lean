@@ -1,0 +1,77 @@
+version: "v0.4"
+
+project:
+  name: "Sharpness of Sumner's Universal Tournament Conjecture (2n - 2 Lower Bound)"
+  description: >-
+    Unconditional Lean 4.36.0 formalization proving that the 2n - 2 bound in
+    Sumner's universal tournament conjecture is sharp
+    (SumnerUniversalTournamentConjecture.sumner_conjecture.variants.sharp):
+    for every n ≥ 2, the n-vertex out-star is an oriented tree that does not
+    embed in the regular cyclic tournament on 2n - 3 vertices. Matches
+    FormalConjectures/Wikipedia/SumnerUniversalTournamentConjecture.lean in
+    google-deepmind/formal-conjectures.
+  authors: ["洪浩淼 (Hong Haomiao)"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["洪浩淼 (Hong Haomiao)"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C05", "05C60"]
+
+sources:
+  - title: "Sumner's conjecture (Wikipedia)"
+    location: "https://en.wikipedia.org/wiki/Sumner%27s_conjecture"
+    type: "web"
+    relationship: background
+    note: "Background on Sumner's universal tournament conjecture (1971) and the sharpness construction via out-stars and regular tournaments on 2n - 3 vertices."
+  - title: "google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/SumnerUniversalTournamentConjecture.lean)"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/SumnerUniversalTournamentConjecture.lean"
+    type: "repository"
+    relationship: adapts
+    note: "Reference Formal Conjectures statement; Challenge.lean mirrors Digraph.IsTournament, Digraph.IsOrientation, Digraph.Hom, IsOrientedTree, Embeds, and sumner_conjecture.variants.sharp verbatim."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Unconditionally proves SumnerUniversalTournamentConjecture.sumner_conjecture.variants.sharp
+    for all n ≥ 2 by explicitly constructing the n-vertex out-star digraph on Fin n
+    (proving it is an orientation of the undirected star tree) and the regular cyclic
+    tournament on Fin (2 * n - 3) where u → v iff (v - u) mod (2n - 3) ∈ [1, n - 2],
+    then showing by a finite cardinality injection argument that no injective digraph
+    homomorphism can map the n - 1 leaves into the out-neighborhood of size n - 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["AI-assisted Lean 4 formalization"]
+      framework: "AI-assisted Lean 4 proof development and Lean 4.36.0 Palomar packaging"
+      tool_setup: "Lean 4.36.0 build, Comparator check, and axiom audit."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "GCP Linux CPU (16 vCPU, 62 GiB RAM)"
+      prompting_notes: "Formalize SumnerUniversalTournamentConjecture.sumner_conjecture.variants.sharp in Lean 4.36.0 and verify via Comparator."
+  spend_usd: "not tracked"
+  notes: "洪浩淼 (Hong Haomiao) (GitHub: dumbjack) selected the problem, verified statement alignment against Formal Conjectures, supervised the workflow, and packaged/maintains the repository. The proof was developed with AI assistance and verified by the Lean 4.36.0 kernel and Comparator; no independent human mathematical review is claimed."
+
+fidelity:
+  divergences: "None; Challenge.lean mirrors SumnerUniversalTournamentConjecture.sumner_conjecture.variants.sharp and its supporting digraph/tournament definitions verbatim from FormalConjectures/Wikipedia/SumnerUniversalTournamentConjecture.lean and FormalConjecturesForMathlib/Combinatorics/Digraph/Tournament.lean."
+
+review:
+  status: "Machine-checked; no independent human mathematical review claimed"
+  reviewers: []
+  notes: "Built cleanly on Lean 4.36.0 with module headers on all Lean source files, zero sorry and zero warnings in Solution, and only the three standard Lean axioms."
+
+alignment:
+  namespace: SumnerUniversalTournamentConjecture
+  statements:
+    - source: "Formal Conjectures SumnerUniversalTournamentConjecture.sumner_conjecture.variants.sharp"
+      lean: "SumnerUniversalTournamentConjecture.sumner_conjecture.variants.sharp"
+      module: "Solution"
+      status: "complete"
+
+acknowledgements: "David Sumner, Formal Conjectures authors, Lean and Mathlib contributors."
