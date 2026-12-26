@@ -31,3 +31,9 @@ For any $n \ge 2$, let $m = 2n - 3$:
 
 - **Author / Maintainer**: 洪浩淼 (Hong Haomiao)
 - **License**: Apache-2.0 (see `LICENSE`)
+
+## Proof development
+
+Hong Haomiao (洪浩淼) directed the project and maintains this repository. Gemini Neon generated and debugged the Lean proofs. Agents checked the target statements and ran the verification workflow.
+
+The same sharpness example also appears in [PR #7934](https://github.com/google-deepmind/formal-conjectures/pull/7934) and [PR #9495](https://github.com/google-deepmind/formal-conjectures/pull/9495). This repository makes no priority claim.

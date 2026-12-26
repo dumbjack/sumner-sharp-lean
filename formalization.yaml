@@ -30,7 +30,16 @@ sources:
     relationship: adapts
     note: "Reference Formal Conjectures statement; Challenge.lean mirrors Digraph.IsTournament, Digraph.IsOrientation, Digraph.Hom, IsOrientedTree, Embeds, and sumner_conjecture.variants.sharp verbatim."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/SumnerUniversalTournamentConjecture.lean"
+    relationship: adapts
+    note: "Source of the Lean statement and its terminology. The proof is external to Formal Conjectures."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/7934"
+    relationship: independent
+    note: "Wentao Li submitted a Lean proof of the same sharpness example."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/9495"
+    relationship: independent
+    note: "This PR links the separate CanonLeanBridge proof of the same construction."
 
 status:
   scope: >-
@@ -47,8 +56,8 @@ status:
 automation:
   methods:
     - method: agent
-      models: ["AI-assisted Lean 4 formalization"]
-      framework: "AI-assisted Lean 4 proof development and Lean 4.36.0 Palomar packaging"
+      models: ["Gemini Neon"]
+      framework: "Agent workflow for Lean 4 proof generation, debugging and verification"
       tool_setup: "Lean 4.36.0 build, Comparator check, and axiom audit."
       cost:
         wall_time: "not tracked"
@@ -56,7 +65,7 @@ automation:
         hardware: "GCP Linux CPU (16 vCPU, 62 GiB RAM)"
       prompting_notes: "Formalize SumnerUniversalTournamentConjecture.sumner_conjecture.variants.sharp in Lean 4.36.0 and verify via Comparator."
   spend_usd: "not tracked"
-  notes: "洪浩淼 (Hong Haomiao) (GitHub: dumbjack) selected the problem, verified statement alignment against Formal Conjectures, supervised the workflow, and packaged/maintains the repository. The proof was developed with AI assistance and verified by the Lean 4.36.0 kernel and Comparator; no independent human mathematical review is claimed."
+  notes: "Hong Haomiao (洪浩淼, @dumbjack) directed the project, organized the agent workflow, provided computing resources and maintains the repository. Gemini Neon generated and debugged the Lean proofs. Agents compared the statements with Formal Conjectures and ran the Lean checks. No independent human mathematical review is claimed."
 
 fidelity:
   divergences: "None; Challenge.lean mirrors SumnerUniversalTournamentConjecture.sumner_conjecture.variants.sharp and its supporting digraph/tournament definitions verbatim from FormalConjectures/Wikipedia/SumnerUniversalTournamentConjecture.lean and FormalConjecturesForMathlib/Combinatorics/Digraph/Tournament.lean."
